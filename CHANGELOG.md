@@ -100,6 +100,12 @@ the 2026-09-13 candidate, commit `af20539`:
   `ERR_UNSUPPORTED_LITERAL_TYPE`.
 - The whole-document transform family enforces `maximumOutputBytes` while it
   encodes rather than after.
+- A compressed payload must be a map or an array of maps, as the current
+  editor's draft requires. Others now fail with `ERR_NOT_CBORLD` and the
+  specification code `ERR_INVALID_PAYLOAD_STRUCTURE`; before, `51997([1, 0])`
+  decoded to `0`. Encoding refuses the same documents with `ERR_INVALID_INPUT`.
+  Compressed bytes this package wrote for a bare value, or an array holding
+  one, no longer decode. Registry entry zero is unaffected.
 
 ### Release boundaries
 
