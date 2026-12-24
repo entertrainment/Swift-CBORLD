@@ -76,6 +76,18 @@ struct JSONGenerator {
     }
   }
 
+  /// A document that can be compressed: an object or an array of objects.
+  mutating func document() -> JSONValue {
+    random.chance(1, in: 4)
+      ? .array((0..<random.int(0...3)).map { _ in object(depth: 1) }) : object(depth: 0)
+  }
+
+  private mutating func object(depth: Int) -> JSONValue {
+    var object: [String: JSONValue] = [:]
+    for _ in 0..<random.int(0...maximumWidth) { object[string()] = value(depth: depth + 1) }
+    return .object(object)
+  }
+
   mutating func integer() -> Int64 {
     switch random.int(0...5) {
     case 0: return Int64(random.int(-24...24))

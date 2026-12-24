@@ -124,6 +124,8 @@ final class SemanticCodec {
       generatesTermIdentifiers: preparation.semanticCompression)
   }
 
+  /// Converts a document, which must be an object or an array of objects.
+  /// Anything else has no terms to convert, and `decompress` would refuse it.
   func compress(_ input: JSONValue) async throws -> CBORValue {
     let initial = ActiveContext(contextLoader: contextLoader)
     switch input {
@@ -131,34 +133,44 @@ final class SemanticCodec {
       try CBOREncoder.checkContainer(values.count, limits: limits)
       return .array(
         try await asyncMap(values) { value in
-          guard case .object(let object) = value else {
-            return try CBORValue.fromJSON(value, depth: self.payloadDepth + 1, limits: self.limits)
-          }
+          guard case .object(let object) = value else { throw Self.notADocument }
           return try await self.compressObject(
             object, activeContext: initial, depth: self.payloadDepth + 1)
         })
     case .object(let object):
       return try await compressObject(object, activeContext: initial, depth: payloadDepth)
     default:
-      return try CBORValue.fromJSON(input, depth: payloadDepth, limits: limits)
+      throw Self.notADocument
     }
   }
 
+  private static let notADocument = CBORLDError.invalidInput(
+    "A compressed CBOR-LD document must be a JSON object or an array of JSON objects.")
+
+  /// Restores a document from a compressed payload.
+  ///
+  /// The CBOR-LD decoding algorithm accepts only a map or an array here, and
+  /// its conversion step takes "a map or array of maps".
   func decompress(_ input: CBORValue) async throws -> JSONValue {
     let initial = ActiveContext(contextLoader: contextLoader)
     switch input {
     case .array(let values):
       return .array(
         try await asyncMap(values) { value in
-          guard case .map(let entries) = value else { return try value.toJSON() }
+          guard case .map(let entries) = value else { throw Self.invalidPayload }
           return try await self.decompressObject(entries, activeContext: initial)
         })
     case .map(let entries):
       return try await decompressObject(entries, activeContext: initial)
     default:
-      return try input.toJSON()
+      throw Self.invalidPayload
     }
   }
+
+  private static let invalidPayload = CBORLDError(
+    code: .notCBORLD,
+    message: "A compressed CBOR-LD payload must be a map or an array of maps.",
+    specificationCode: .invalidPayloadStructure)
 
   private func compressObject(
     _ input: [String: JSONValue],

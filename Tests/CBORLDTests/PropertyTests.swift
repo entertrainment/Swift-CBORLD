@@ -47,7 +47,8 @@ final class PropertyTests: XCTestCase {
     for _ in 0..<10 {
       let document = generator.value()
       inputs.append(try CBORLD.encodeUncompressed(document))
-      inputs.append(try await CBORLD.encode(document, options: .init(registryEntryID: 1)))
+      inputs.append(
+        try await CBORLD.encode(generator.document(), options: .init(registryEntryID: 1)))
     }
     for input in inputs {
       for length in 0..<input.count {
@@ -75,14 +76,15 @@ final class PropertyTests: XCTestCase {
         XCTAssertEqual(try CBORLD.decodeUncompressed(bytes), document, label)
         XCTAssertEqual(document.structuralCost.encodedByteCount, bytes.count - 5, label)
       }
+      let compressible = generator.document()
       for options in [
         CBORLDEncodingOptions(registryEntryID: 1),
         CBORLDEncodingOptions(format: .legacySingleton),
         CBORLDEncodingOptions(format: .legacyRange, registryEntryID: 1),
       ] {
-        let bytes = try await CBORLD.encode(document, options: options)
+        let bytes = try await CBORLD.encode(compressible, options: options)
         let decoded = try await CBORLD.decode(bytes)
-        XCTAssertEqual(decoded, document, label)
+        XCTAssertEqual(decoded, compressible, "\(label) \(compressible.canonicalHex)")
       }
       let typed = try await CBORLD.encode(
         Wrapper(value: document), options: .init(registryEntryID: 0))

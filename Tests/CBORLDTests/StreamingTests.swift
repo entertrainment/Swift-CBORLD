@@ -74,7 +74,8 @@ final class StreamingTests: XCTestCase {
     for _ in 0..<60 {
       let document = generator.value()
       inputs.append(try CBORLD.encodeUncompressed(document))
-      inputs.append(try await CBORLD.encode(document, options: .init(registryEntryID: 1)))
+      inputs.append(
+        try await CBORLD.encode(generator.document(), options: .init(registryEntryID: 1)))
     }
     inputs.append(
       try await CBORLD.encode(["a": 1], options: .init(format: .legacySingleton)))
