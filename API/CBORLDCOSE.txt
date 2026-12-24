@@ -1,0 +1,216 @@
+swift.enum	COSEAlgorithm	enum COSEAlgorithm
+swift.enum	COSEContentType	enum COSEContentType
+swift.enum	COSEError.Code	enum Code
+swift.enum	COSEKey.Curve	enum Curve
+swift.enum	COSEKey.KeyType	enum KeyType
+swift.enum	COSELabel	enum COSELabel
+swift.enum	COSEVerificationIssue	enum COSEVerificationIssue
+swift.enum	COSEVerificationResult	enum COSEVerificationResult
+swift.enum	CWT	enum CWT
+swift.enum	CWTValidity	enum CWTValidity
+swift.enum.case	COSEAlgorithm.edDSA	case edDSA
+swift.enum.case	COSEAlgorithm.es256	case es256
+swift.enum.case	COSEAlgorithm.es384	case es384
+swift.enum.case	COSEAlgorithm.es512	case es512
+swift.enum.case	COSEAlgorithm.other(_:)	case other(COSELabel)
+swift.enum.case	COSEContentType.coapContentFormat(_:)	case coapContentFormat(UInt64)
+swift.enum.case	COSEContentType.mediaType(_:)	case mediaType(String)
+swift.enum.case	COSEError.Code.algorithmMismatch	case algorithmMismatch
+swift.enum.case	COSEError.Code.cryptographyUnavailable	case cryptographyUnavailable
+swift.enum.case	COSEError.Code.duplicateHeaderLabel	case duplicateHeaderLabel
+swift.enum.case	COSEError.Code.invalidClaims	case invalidClaims
+swift.enum.case	COSEError.Code.invalidCriticalHeader	case invalidCriticalHeader
+swift.enum.case	COSEError.Code.invalidKey	case invalidKey
+swift.enum.case	COSEError.Code.invalidKeySet	case invalidKeySet
+swift.enum.case	COSEError.Code.keyNotUsable	case keyNotUsable
+swift.enum.case	COSEError.Code.malformedHeader	case malformedHeader
+swift.enum.case	COSEError.Code.malformedMessage	case malformedMessage
+swift.enum.case	COSEError.Code.missingDetachedPayload	case missingDetachedPayload
+swift.enum.case	COSEError.Code.signingFailed	case signingFailed
+swift.enum.case	COSEError.Code.unexpectedDetachedPayload	case unexpectedDetachedPayload
+swift.enum.case	COSEError.Code.unexpectedTag	case unexpectedTag
+swift.enum.case	COSEError.Code.unsupportedAlgorithm	case unsupportedAlgorithm
+swift.enum.case	COSEError.Code.unsupportedKey	case unsupportedKey
+swift.enum.case	COSEError.Code.unsupportedStructure	case unsupportedStructure
+swift.enum.case	COSEKey.Curve.ed25519	case ed25519
+swift.enum.case	COSEKey.Curve.p256	case p256
+swift.enum.case	COSEKey.Curve.p384	case p384
+swift.enum.case	COSEKey.Curve.p521	case p521
+swift.enum.case	COSEKey.KeyType.ec2	case ec2
+swift.enum.case	COSEKey.KeyType.okp	case okp
+swift.enum.case	COSELabel.int(_:)	case int(Int64)
+swift.enum.case	COSELabel.text(_:)	case text(String)
+swift.enum.case	COSEVerificationIssue.algorithmNotProtected	case algorithmNotProtected
+swift.enum.case	COSEVerificationIssue.cryptographyUnavailable	case cryptographyUnavailable
+swift.enum.case	COSEVerificationIssue.keyAlgorithmMismatch(_:)	case keyAlgorithmMismatch(String)
+swift.enum.case	COSEVerificationIssue.keyOperationNotPermitted(_:)	case keyOperationNotPermitted(COSEKeyOperation)
+swift.enum.case	COSEVerificationIssue.keyRejected(_:)	case keyRejected(String)
+swift.enum.case	COSEVerificationIssue.missingAlgorithm	case missingAlgorithm
+swift.enum.case	COSEVerificationIssue.missingDetachedPayload	case missingDetachedPayload
+swift.enum.case	COSEVerificationIssue.signatureInputUnavailable(_:)	case signatureInputUnavailable(String)
+swift.enum.case	COSEVerificationIssue.unexpectedDetachedPayload	case unexpectedDetachedPayload
+swift.enum.case	COSEVerificationIssue.unknownCriticalHeaders(_:)	case unknownCriticalHeaders([COSELabel])
+swift.enum.case	COSEVerificationIssue.unsupportedAlgorithm(_:)	case unsupportedAlgorithm(COSEAlgorithm)
+swift.enum.case	COSEVerificationResult.invalidSignature	case invalidSignature
+swift.enum.case	COSEVerificationResult.notChecked(_:)	case notChecked(COSEVerificationIssue)
+swift.enum.case	COSEVerificationResult.verified	case verified
+swift.enum.case	CWTValidity.expired(expiration:)	case expired(expiration: Date)
+swift.enum.case	CWTValidity.notYetValid(notBefore:)	case notYetValid(notBefore: Date)
+swift.enum.case	CWTValidity.valid	case valid
+swift.func.op	COSEAlgorithm.==(_:_:)	static func == (lhs: COSEAlgorithm, rhs: COSEAlgorithm) -> Bool
+swift.func.op	COSELabel.==(_:_:)	static func == (lhs: COSELabel, rhs: COSELabel) -> Bool
+swift.init	COSEAlgorithm.init(_:)	init(_ label: COSELabel)
+swift.init	COSEError.Code.init(rawValue:)	init?(rawValue: String)
+swift.init	COSEError.init(code:message:)	init(code: Code, message: String)
+swift.init	COSEHeaderMap.Entry.init(label:value:)	init(label: COSELabel, value: CBORItem)
+swift.init	COSEHeaderMap.init()	init()
+swift.init	COSEHeaderMap.init(_:)	init(_ item: CBORItem) throws
+swift.init	COSEHeaderMap.init(algorithm:critical:contentType:keyIdentifier:additional:)	init(algorithm: COSEAlgorithm? = nil, critical: [COSELabel]? = nil, contentType: COSEContentType? = nil, keyIdentifier: Data? = nil, additional: KeyValuePairs<COSELabel, CBORItem> = [:]) throws
+swift.init	COSEHeaders.init()	init()
+swift.init	COSEHeaders.init(protected:unprotected:)	init(protected: COSEHeaderMap, unprotected: COSEHeaderMap = COSEHeaderMap()) throws
+swift.init	COSEHeaders.init(protectedBytes:unprotected:limits:)	init(protectedBytes: Data, unprotected: COSEHeaderMap, limits: CBORLDDecodingLimits = .strict) throws
+swift.init	COSEKey.Curve.init(rawValue:)	init?(rawValue: Int64)
+swift.init	COSEKey.KeyType.init(rawValue:)	init?(rawValue: Int64)
+swift.init	COSEKey.init(_:)	init(_ item: CBORItem) throws
+swift.init	COSEKey.init(curve:x:y:d:keyIdentifier:algorithm:keyOperations:)	init(curve: Curve, x: Data?, y: Data? = nil, d: Data? = nil, keyIdentifier: Data? = nil, algorithm: COSEAlgorithm? = nil, keyOperations: [COSEKeyOperation]? = nil) throws
+swift.init	COSEKey.init(decoding:limits:)	init(decoding data: Data, limits: CBORLDDecodingLimits = .strict) throws
+swift.init	COSEKeyOperation.init(_:)	init(_ label: COSELabel)
+swift.init	COSEKeySet.init(_:)	init(_ item: CBORItem) throws
+swift.init	COSEKeySet.init(decoding:limits:)	init(decoding data: Data, limits: CBORLDDecodingLimits = .strict) throws
+swift.init	COSEKeySet.init(keys:)	init(keys: [COSEKey])
+swift.init	COSELabel.init(_:)	init?(_ item: CBORItem)
+swift.init	COSELabel.init(integerLiteral:)	init(integerLiteral value: Int64)
+swift.init	COSELabel.init(stringLiteral:)	init(stringLiteral value: String)
+swift.init	COSESign1.init(_:limits:)	init(_ item: CBORItem, limits: CBORLDDecodingLimits = .strict) throws
+swift.init	COSESign1.init(decoding:limits:)	init(decoding data: Data, limits: CBORLDDecodingLimits = .strict) throws
+swift.init	COSESign1.init(headers:payload:signature:isTagged:)	init(headers: COSEHeaders, payload: Data?, signature: Data, isTagged: Bool = true)
+swift.init	COSEVerificationOptions.init(understoodCriticalLabels:allowsUnprotectedAlgorithm:)	init(understoodCriticalLabels: Set<COSELabel> = [], allowsUnprotectedAlgorithm: Bool = false)
+swift.init	CWTClaims.init(_:)	init(_ item: CBORItem) throws
+swift.init	CWTClaims.init(decoding:limits:)	init(decoding payload: Data, limits: CBORLDDecodingLimits = .strict) throws
+swift.init	CryptoKitCOSESigner.init(key:algorithm:)	init(key: COSEKey, algorithm: COSEAlgorithm? = nil) throws
+swift.init	CryptoKitCOSEVerifier.init(key:)	init(key: COSEKey)
+swift.method	COSEAlgorithm.hash(into:)	func hash(into hasher: inout Hasher)
+swift.method	COSEKey.encoded()	func encoded() throws -> Data
+swift.method	COSEKey.usageIssue(for:operation:)	func usageIssue(for algorithm: COSEAlgorithm, operation: COSEKeyOperation) -> COSEVerificationIssue?
+swift.method	COSEKeySet.keys(withIdentifier:)	func keys(withIdentifier keyIdentifier: Data) -> [COSEKey]
+swift.method	COSELabel.hash(into:)	func hash(into hasher: inout Hasher)
+swift.method	COSESign1.encoded(tagged:)	func encoded(tagged: Bool? = nil) throws -> Data
+swift.method	COSESign1.item(tagged:)	func item(tagged: Bool) -> CBORItem
+swift.method	COSESign1.signatureInput(externalAAD:detachedPayload:)	func signatureInput(externalAAD: Data = Data(), detachedPayload: Data? = nil) throws -> Data
+swift.method	COSESign1.verify(key:externalAAD:detachedPayload:options:)	func verify(key: COSEKey, externalAAD: Data = Data(), detachedPayload: Data? = nil, options: COSEVerificationOptions = COSEVerificationOptions()) -> COSEVerificationResult
+swift.method	COSESign1.verify(with:externalAAD:detachedPayload:options:)	func verify(with verifier: some COSEVerifier, externalAAD: Data = Data(), detachedPayload: Data? = nil, options: COSEVerificationOptions = COSEVerificationOptions()) -> COSEVerificationResult
+swift.method	COSESigner.sign(_:)	func sign(_ toBeSigned: Data) throws -> Data
+swift.method	COSEVerifier.verify(signature:toBeSigned:algorithm:)	func verify(signature: Data, toBeSigned: Data, algorithm: COSEAlgorithm) -> COSEVerificationResult
+swift.method	CWTClaims.validate(at:leeway:)	func validate(at now: Date = Date(), leeway: TimeInterval = 0) -> CWTValidity
+swift.method	CryptoKitCOSESigner.sign(_:)	func sign(_ toBeSigned: Data) throws -> Data
+swift.method	CryptoKitCOSEVerifier.verify(signature:toBeSigned:algorithm:)	func verify(signature: Data, toBeSigned: Data, algorithm: COSEAlgorithm) -> COSEVerificationResult
+swift.property	COSEAlgorithm.description	var description: String { get }
+swift.property	COSEAlgorithm.isImplemented	var isImplemented: Bool { get }
+swift.property	COSEAlgorithm.label	var label: COSELabel { get }
+swift.property	COSEAlgorithm.name	var name: String { get }
+swift.property	COSEContentType.description	var description: String { get }
+swift.property	COSEError.code	let code: Code
+swift.property	COSEError.description	var description: String { get }
+swift.property	COSEError.errorDescription	var errorDescription: String? { get }
+swift.property	COSEError.message	let message: String
+swift.property	COSEHeaderMap.Entry.label	let label: COSELabel
+swift.property	COSEHeaderMap.Entry.value	let value: CBORItem
+swift.property	COSEHeaderMap.algorithm	var algorithm: COSEAlgorithm? { get }
+swift.property	COSEHeaderMap.contentType	var contentType: COSEContentType? { get }
+swift.property	COSEHeaderMap.critical	var critical: [COSELabel]? { get }
+swift.property	COSEHeaderMap.entries	var entries: [Entry] { get }
+swift.property	COSEHeaderMap.isEmpty	var isEmpty: Bool { get }
+swift.property	COSEHeaderMap.item	var item: CBORItem { get }
+swift.property	COSEHeaderMap.keyIdentifier	var keyIdentifier: Data? { get }
+swift.property	COSEHeaderMap.labels	var labels: [COSELabel] { get }
+swift.property	COSEHeaders.algorithm	var algorithm: COSEAlgorithm? { get }
+swift.property	COSEHeaders.contentType	var contentType: COSEContentType? { get }
+swift.property	COSEHeaders.critical	var critical: [COSELabel]? { get }
+swift.property	COSEHeaders.isAlgorithmProtected	var isAlgorithmProtected: Bool { get }
+swift.property	COSEHeaders.keyIdentifier	var keyIdentifier: Data? { get }
+swift.property	COSEHeaders.protected	let protected: COSEHeaderMap
+swift.property	COSEHeaders.protectedBytes	let protectedBytes: Data
+swift.property	COSEHeaders.protectedBytesForSignature	var protectedBytesForSignature: Data { get }
+swift.property	COSEHeaders.unprotected	let unprotected: COSEHeaderMap
+swift.property	COSEKey.Curve.description	var description: String { get }
+swift.property	COSEKey.Curve.fieldLength	var fieldLength: Int { get }
+swift.property	COSEKey.Curve.keyType	var keyType: KeyType { get }
+swift.property	COSEKey.Curve.signatureAlgorithm	var signatureAlgorithm: COSEAlgorithm { get }
+swift.property	COSEKey.KeyType.description	var description: String { get }
+swift.property	COSEKey.algorithm	let algorithm: COSEAlgorithm?
+swift.property	COSEKey.curve	let curve: Curve
+swift.property	COSEKey.customMirror	var customMirror: Mirror { get }
+swift.property	COSEKey.d	let d: Data?
+swift.property	COSEKey.debugDescription	var debugDescription: String { get }
+swift.property	COSEKey.description	var description: String { get }
+swift.property	COSEKey.hasPrivateKey	var hasPrivateKey: Bool { get }
+swift.property	COSEKey.item	var item: CBORItem { get }
+swift.property	COSEKey.keyIdentifier	let keyIdentifier: Data?
+swift.property	COSEKey.keyOperations	let keyOperations: [COSEKeyOperation]?
+swift.property	COSEKey.keyType	let keyType: KeyType
+swift.property	COSEKey.labels	var labels: [COSELabel] { get }
+swift.property	COSEKey.publicKey	var publicKey: COSEKey? { get }
+swift.property	COSEKey.x	let x: Data?
+swift.property	COSEKey.y	let y: Data?
+swift.property	COSEKeyOperation.description	var description: String { get }
+swift.property	COSEKeyOperation.label	let label: COSELabel
+swift.property	COSEKeySet.Skipped.error	let error: COSEError
+swift.property	COSEKeySet.Skipped.index	let index: Int
+swift.property	COSEKeySet.item	var item: CBORItem { get }
+swift.property	COSEKeySet.keys	let keys: [COSEKey]
+swift.property	COSEKeySet.skipped	let skipped: [Skipped]
+swift.property	COSELabel.description	var description: String { get }
+swift.property	COSELabel.item	var item: CBORItem { get }
+swift.property	COSESign1.headers	let headers: COSEHeaders
+swift.property	COSESign1.isTagged	let isTagged: Bool
+swift.property	COSESign1.payload	let payload: Data?
+swift.property	COSESign1.signature	let signature: Data
+swift.property	COSESigner.algorithm	var algorithm: COSEAlgorithm { get }
+swift.property	COSEVerificationIssue.description	var description: String { get }
+swift.property	COSEVerificationOptions.allowsUnprotectedAlgorithm	var allowsUnprotectedAlgorithm: Bool
+swift.property	COSEVerificationOptions.understoodCriticalLabels	var understoodCriticalLabels: Set<COSELabel>
+swift.property	COSEVerificationResult.description	var description: String { get }
+swift.property	COSEVerificationResult.isVerified	var isVerified: Bool { get }
+swift.property	CWTClaims.audience	let audience: [String]?
+swift.property	CWTClaims.claimKeys	var claimKeys: [COSELabel] { get }
+swift.property	CWTClaims.cwtID	let cwtID: Data?
+swift.property	CWTClaims.expiration	let expiration: Date?
+swift.property	CWTClaims.issuedAt	let issuedAt: Date?
+swift.property	CWTClaims.issuer	let issuer: String?
+swift.property	CWTClaims.item	var item: CBORItem { get }
+swift.property	CWTClaims.notBefore	let notBefore: Date?
+swift.property	CWTClaims.subject	let subject: String?
+swift.property	CWTValidity.description	var description: String { get }
+swift.property	CWTValidity.isValid	var isValid: Bool { get }
+swift.property	CryptoKitCOSESigner.algorithm	let algorithm: COSEAlgorithm
+swift.property	CryptoKitCOSEVerifier.key	let key: COSEKey
+swift.protocol	COSESigner	protocol COSESigner : Sendable
+swift.protocol	COSEVerifier	protocol COSEVerifier : Sendable
+swift.struct	COSEError	struct COSEError
+swift.struct	COSEHeaderMap	struct COSEHeaderMap
+swift.struct	COSEHeaderMap.Entry	struct Entry
+swift.struct	COSEHeaders	struct COSEHeaders
+swift.struct	COSEKey	struct COSEKey
+swift.struct	COSEKeyOperation	struct COSEKeyOperation
+swift.struct	COSEKeySet	struct COSEKeySet
+swift.struct	COSEKeySet.Skipped	struct Skipped
+swift.struct	COSESign1	struct COSESign1
+swift.struct	COSEVerificationOptions	struct COSEVerificationOptions
+swift.struct	CWTClaims	struct CWTClaims
+swift.struct	CryptoKitCOSESigner	struct CryptoKitCOSESigner
+swift.struct	CryptoKitCOSEVerifier	struct CryptoKitCOSEVerifier
+swift.subscript	COSEHeaderMap.subscript(_:)	subscript(label: COSELabel) -> CBORItem? { get }
+swift.subscript	COSEHeaders.subscript(_:)	subscript(label: COSELabel) -> CBORItem? { get }
+swift.subscript	COSEKey.subscript(_:)	subscript(label: COSELabel) -> CBORItem? { get }
+swift.subscript	CWTClaims.subscript(_:)	subscript(key: COSELabel) -> CBORItem? { get }
+swift.type.method	COSEKey.generate(for:keyIdentifier:)	static func generate(for algorithm: COSEAlgorithm, keyIdentifier: Data? = nil) throws -> COSEKey
+swift.type.method	COSESign1.sign(payload:detached:protected:unprotected:externalAAD:tagged:key:algorithm:)	static func sign(payload: Data, detached: Bool = false, protected: COSEHeaderMap = COSEHeaderMap(), unprotected: COSEHeaderMap = COSEHeaderMap(), externalAAD: Data = Data(), tagged: Bool = true, key: COSEKey, algorithm: COSEAlgorithm? = nil) throws -> COSESign1
+swift.type.method	COSESign1.sign(payload:detached:protected:unprotected:externalAAD:tagged:signer:)	static func sign(payload: Data, detached: Bool = false, protected: COSEHeaderMap = COSEHeaderMap(), unprotected: COSEHeaderMap = COSEHeaderMap(), externalAAD: Data = Data(), tagged: Bool = true, signer: some COSESigner) throws -> COSESign1
+swift.type.method	COSESign1.signatureInput(protectedBytes:externalAAD:payload:)	static func signatureInput(protectedBytes: Data, externalAAD: Data, payload: Data) throws -> Data
+swift.type.method	CWT.decodeSign1(_:limits:)	static func decodeSign1(_ data: Data, limits: CBORLDDecodingLimits = .strict) throws -> COSESign1
+swift.type.property	COSEKeyOperation.sign	static let sign: COSEKeyOperation
+swift.type.property	COSEKeyOperation.verify	static let verify: COSEKeyOperation
+swift.type.property	COSESign1.isCryptographyAvailable	static var isCryptographyAvailable: Bool { get }
+swift.type.property	COSESign1.tag	static let tag: UInt64
+swift.type.property	COSEVerificationOptions.builtInUnderstoodLabels	static let builtInUnderstoodLabels: Set<COSELabel>
+swift.type.property	CWT.tag	static let tag: UInt64

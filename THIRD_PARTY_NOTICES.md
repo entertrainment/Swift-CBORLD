@@ -68,6 +68,20 @@ values used to test the package's CBOR reader, deterministic writer, malformed
 input behavior, and indefinite-length policy. It is not a vendored copy of the
 upstream test-vector repository.
 
+## IETF RFC examples and COSE working group examples
+
+The tests of the diagnostic, CDDL, COSE, and MCP modules quote examples and
+test vectors from RFC 8949, RFC 8610, RFC 9052, and RFC 8392, each cited
+where it is used, and `CBORLDCDDL` embeds the standard prelude of RFC 8610
+Appendix D. Code components of IETF documents are provided under the Revised
+BSD License described in the IETF Trust's Legal Provisions.
+
+The COSE tests also include a small number of COSE_Sign1 messages and their
+`ToBeSign` intermediates from the COSE working group's example repository:
+
+- Project: <https://github.com/cose-wg/Examples>
+- License: The Unlicense (public domain dedication)
+
 ## Additional comparison oracles
 
 The Interop Lab names the following independent projects as potential oracles

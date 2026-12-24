@@ -1,6 +1,9 @@
 swift.class	CBORLDFileChunks.AsyncIterator	final class AsyncIterator
 swift.class	CBORLDFileSink	final class CBORLDFileSink
 swift.class	CBORLDResourceCache	actor CBORLDResourceCache
+swift.enum	CBORFloat.Width	enum Width
+swift.enum	CBORItem	indirect enum CBORItem
+swift.enum	CBORItemEncoding	enum CBORItemEncoding
 swift.enum	CBORLD	enum CBORLD
 swift.enum	CBORLDBatchInputMeasure	enum CBORLDBatchInputMeasure
 swift.enum	CBORLDBatchOutcome	enum CBORLDBatchOutcome<Value> where Value : Sendable
@@ -23,6 +26,23 @@ swift.enum	CBORLDValueEncoder.NonConformingFloatEncodingStrategy	enum NonConform
 swift.enum	CBORLDVerificationKind	enum CBORLDVerificationKind
 swift.enum	CBORLDVerificationStatus	enum CBORLDVerificationStatus
 swift.enum	JSONValue	enum JSONValue
+swift.enum.case	CBORFloat.Width.double	case double
+swift.enum.case	CBORFloat.Width.half	case half
+swift.enum.case	CBORFloat.Width.single	case single
+swift.enum.case	CBORItem.array(_:)	case array([CBORItem])
+swift.enum.case	CBORItem.bool(_:)	case bool(Bool)
+swift.enum.case	CBORItem.bytes(_:)	case bytes(Data)
+swift.enum.case	CBORItem.float(_:)	case float(CBORFloat)
+swift.enum.case	CBORItem.map(_:)	case map([CBORItemPair])
+swift.enum.case	CBORItem.negative(_:)	case negative(UInt64)
+swift.enum.case	CBORItem.null	case null
+swift.enum.case	CBORItem.simple(_:)	case simple(UInt8)
+swift.enum.case	CBORItem.tagged(_:_:)	case tagged(UInt64, CBORItem)
+swift.enum.case	CBORItem.text(_:)	case text(String)
+swift.enum.case	CBORItem.undefined	case undefined
+swift.enum.case	CBORItem.unsigned(_:)	case unsigned(UInt64)
+swift.enum.case	CBORItemEncoding.deterministic	case deterministic
+swift.enum.case	CBORItemEncoding.preserving	case preserving
 swift.enum.case	CBORLDBatchInputMeasure.callerDefined	case callerDefined
 swift.enum.case	CBORLDBatchInputMeasure.encodedBytes	case encodedBytes
 swift.enum.case	CBORLDBatchInputMeasure.structuralCost	case structuralCost
@@ -115,6 +135,19 @@ swift.enum.case	JSONValue.number(_:)	case number(Double)
 swift.enum.case	JSONValue.object(_:)	case object([String : JSONValue])
 swift.enum.case	JSONValue.string(_:)	case string(String)
 swift.func.op	JSONValue.==(_:_:)	static func == (lhs: JSONValue, rhs: JSONValue) -> Bool
+swift.init	CBORFloat.Width.init(rawValue:)	init?(rawValue: UInt8)
+swift.init	CBORFloat.init(_:)	init(_ value: Double)
+swift.init	CBORFloat.init(bits:width:)	init?(bits: UInt64, width: Width)
+swift.init	CBORItem.init(_:)	init(_ value: Double)
+swift.init	CBORItem.init(_:)	init(_ value: Int64)
+swift.init	CBORItem.init(arrayLiteral:)	init(arrayLiteral elements: CBORItem...)
+swift.init	CBORItem.init(booleanLiteral:)	init(booleanLiteral value: Bool)
+swift.init	CBORItem.init(dictionaryLiteral:)	init(dictionaryLiteral elements: (CBORItem, CBORItem)...)
+swift.init	CBORItem.init(floatLiteral:)	init(floatLiteral value: Double)
+swift.init	CBORItem.init(integerLiteral:)	init(integerLiteral value: Int64)
+swift.init	CBORItem.init(nilLiteral:)	init(nilLiteral: ())
+swift.init	CBORItem.init(stringLiteral:)	init(stringLiteral value: String)
+swift.init	CBORItemPair.init(key:value:)	init(key: CBORItem, value: CBORItem)
 swift.init	CBORLDBatchFailure.init(from:)	init(from decoder: any Decoder) throws
 swift.init	CBORLDBatchInputMeasure.init(rawValue:)	init?(rawValue: String)
 swift.init	CBORLDBatchObservation.init(from:)	init(from decoder: any Decoder) throws
@@ -207,6 +240,8 @@ swift.init	JSONValue.init(from:)	init(from decoder: Decoder) throws
 swift.init	JSONValue.init(integerLiteral:)	init(integerLiteral value: Int64)
 swift.init	JSONValue.init(nilLiteral:)	init(nilLiteral: ())
 swift.init	JSONValue.init(stringLiteral:)	init(stringLiteral value: String)
+swift.method	CBORItem.encoded(_:)	func encoded(_ encoding: CBORItemEncoding = .preserving) throws -> Data
+swift.method	CBORItem.hasSameEncoding(as:)	func hasSameEncoding(as other: CBORItem) -> Bool
 swift.method	CBORLDBatchOutcomeStream.Iterator.next()	mutating func next() async throws -> CBORLDIndexedOutcome<Value>?
 swift.method	CBORLDBatchOutcomeStream.makeAsyncIterator()	func makeAsyncIterator() -> Iterator
 swift.method	CBORLDByteSink.write(_:)	mutating func write(_ chunk: Data) async throws
@@ -254,6 +289,23 @@ swift.method	CBORLDValueEncoder.encode(_:)	func encode<T>(_ value: T) throws -> 
 swift.method	JSONValue.data(outputFormatting:)	func data(outputFormatting: JSONEncoder.OutputFormatting = []) throws -> Data
 swift.method	JSONValue.encode(to:)	func encode(to encoder: Encoder) throws
 swift.method	JSONValue.hash(into:)	func hash(into hasher: inout Hasher)
+swift.property	CBORFloat.bits	let bits: UInt64
+swift.property	CBORFloat.preferred	var preferred: CBORFloat { get }
+swift.property	CBORFloat.value	var value: Double { get }
+swift.property	CBORFloat.width	let width: Width
+swift.property	CBORItem.arrayValue	var arrayValue: [CBORItem]? { get }
+swift.property	CBORItem.boolValue	var boolValue: Bool? { get }
+swift.property	CBORItem.bytesValue	var bytesValue: Data? { get }
+swift.property	CBORItem.floatValue	var floatValue: Double? { get }
+swift.property	CBORItem.integerValue	var integerValue: Int64? { get }
+swift.property	CBORItem.majorType	var majorType: UInt8 { get }
+swift.property	CBORItem.mapValue	var mapValue: [CBORItemPair]? { get }
+swift.property	CBORItem.tag	var tag: UInt64? { get }
+swift.property	CBORItem.textValue	var textValue: String? { get }
+swift.property	CBORItem.unsignedValue	var unsignedValue: UInt64? { get }
+swift.property	CBORItem.untagged	var untagged: CBORItem { get }
+swift.property	CBORItemPair.key	var key: CBORItem
+swift.property	CBORItemPair.value	var value: CBORItem
 swift.property	CBORLDBatchFailure.code	let code: CBORLDErrorCode
 swift.property	CBORLDBatchFailure.diagnostic	let diagnostic: CBORLDSourceDiagnostic?
 swift.property	CBORLDBatchFailure.message	let message: String
@@ -556,6 +608,8 @@ swift.property	JSONValue.stringValue	var stringValue: String? { get }
 swift.property	JSONValue.structuralCost	var structuralCost: CBORLDStructuralCost { get }
 swift.protocol	CBORLDByteSink	protocol CBORLDByteSink
 swift.protocol	CBORLDTypedValueCodec	protocol CBORLDTypedValueCodec : Sendable
+swift.struct	CBORFloat	struct CBORFloat
+swift.struct	CBORItemPair	struct CBORItemPair
 swift.struct	CBORLDBatchFailure	struct CBORLDBatchFailure
 swift.struct	CBORLDBatchObservation	struct CBORLDBatchObservation
 swift.struct	CBORLDBatchOutcomeStream	struct CBORLDBatchOutcomeStream<Value> where Value : Sendable
@@ -606,6 +660,11 @@ swift.struct	CBORLDValueEncoder	struct CBORLDValueEncoder
 swift.struct	CBORLDVerificationCheck	struct CBORLDVerificationCheck
 swift.struct	CBORLDVerificationPolicy	struct CBORLDVerificationPolicy
 swift.struct	CBORLDVerificationReport	struct CBORLDVerificationReport
+swift.subscript	CBORItem.subscript(_:)	subscript(key: CBORItem) -> CBORItem? { get }
+swift.subscript	CBORItem.subscript(at:)	subscript(at index: Int) -> CBORItem? { get }
+swift.type.method	CBORItem.decode(_:limits:)	static func decode(_ bytes: Data, limits: CBORLDDecodingLimits = .init()) throws -> CBORItem
+swift.type.method	CBORItem.decodePrefix(_:limits:)	static func decodePrefix(_ bytes: Data, limits: CBORLDDecodingLimits = .init()) throws -> (item: CBORItem, byteCount: Int)
+swift.type.method	CBORItem.decodeSequence(_:limits:)	static func decodeSequence(_ bytes: Data, limits: CBORLDDecodingLimits = .init()) throws -> [CBORItem]
 swift.type.method	CBORLD.contextFingerprint(of:algorithm:)	static func contextFingerprint(of document: JSONValue, algorithm: CBORLDHashAlgorithm = .sha256) throws -> CBORLDDigest
 swift.type.method	CBORLD.decode(_:from:options:valueDecoder:)	static func decode<T>(_ type: T.Type, from data: Data, options: CBORLDDecodingOptions = .init(), valueDecoder: CBORLDValueDecoder = .init()) async throws -> T where T : Decodable, T : Sendable
 swift.type.method	CBORLD.decode(_:options:)	static func decode(_ data: Data, options: CBORLDDecodingOptions = .init()) async throws -> JSONValue

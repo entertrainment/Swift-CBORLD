@@ -312,7 +312,7 @@ final class CommandLineToolTests: XCTestCase {
 // MARK: - In-memory environment
 
 /// Files and standard streams for one test, shared with the tool's closures.
-private final class Workspace: @unchecked Sendable {
+final class Workspace: @unchecked Sendable {
   private let lock = NSLock()
   private var _files: [String: Data] = [:]
   private var _output = Data()

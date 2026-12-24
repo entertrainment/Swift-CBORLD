@@ -1,0 +1,101 @@
+swift.class	MCPServer	actor MCPServer
+swift.enum	CBORLDTools	enum CBORLDTools
+swift.enum	CBORToolkitTools	enum CBORToolkitTools
+swift.enum	MCPCommandLine	enum MCPCommandLine
+swift.enum	MCPContent	enum MCPContent
+swift.enum	MCPInputPolicy	enum MCPInputPolicy
+swift.enum	MCPProtocol	enum MCPProtocol
+swift.enum	MCPStdio	enum MCPStdio
+swift.enum.case	MCPContent.text(_:)	case text(String)
+swift.enum.case	MCPInputPolicy.permissive	case permissive
+swift.enum.case	MCPInputPolicy.untrusted	case untrusted
+swift.enum.case	MCPInputPolicy.untrustedDeterministic	case untrustedDeterministic
+swift.init	MCPFileAccess.init(allowedDirectories:)	init(allowedDirectories: [String]) throws
+swift.init	MCPInputPolicy.init(rawValue:)	init?(rawValue: String)
+swift.init	MCPLimits.init(maximumInputBytes:maximumOutputBytes:maximumMessageBytes:)	init(maximumInputBytes: Int = 1_048_576, maximumOutputBytes: Int = 262_144, maximumMessageBytes: Int? = nil)
+swift.init	MCPServer.init(tools:configuration:)	init(tools: [any MCPTool] = CBORLDTools.all, configuration: MCPServerConfiguration = .init()) throws
+swift.init	MCPServerConfiguration.init(name:title:version:instructions:limits:files:listCacheMilliseconds:log:)	init(name: String = "cborld-mcp", title: String? = "CBOR-LD", version: String = MCPServer.version, instructions: String? = MCPServer.defaultInstructions, limits: MCPLimits = .init(), files: MCPFileAccess = .none, listCacheMilliseconds: Int = 300_000, log: @escaping (String) -> Void = { _ in })
+swift.init	MCPToolAnnotations.init(title:readOnlyHint:destructiveHint:idempotentHint:openWorldHint:)	init(title: String? = nil, readOnlyHint: Bool? = nil, destructiveHint: Bool? = nil, idempotentHint: Bool? = nil, openWorldHint: Bool? = nil)
+swift.init	MCPToolContext.init(limits:files:protocolVersion:)	init(limits: MCPLimits, files: MCPFileAccess, protocolVersion: String)
+swift.init	MCPToolError.init(code:message:diagnostic:)	init(code: String, message: String, diagnostic: String? = nil)
+swift.init	MCPToolResult.init(content:structuredContent:isError:)	init(content: [MCPContent], structuredContent: JSONValue? = nil, isError: Bool = false)
+swift.method	MCPFileAccess.read(_:maximumBytes:)	func read(_ path: String, maximumBytes: Int) throws -> Data
+swift.method	MCPServer.handle(_:)	func handle(_ line: Data) async -> Data?
+swift.method	MCPTool.call(_:context:)	func call(_ arguments: JSONValue, context: MCPToolContext) async throws -> MCPToolResult
+swift.method	MCPToolContext.bytes(from:)	func bytes(from arguments: JSONValue) throws -> Data
+swift.method	MCPToolContext.decodingConfiguration(_:)	func decodingConfiguration(_ policy: MCPInputPolicy = .untrusted) -> CBORLDDecodingConfiguration
+swift.method	MCPToolContext.hasByteInput(_:)	func hasByteInput(_ arguments: JSONValue) -> Bool
+swift.method	MCPToolContext.requireWithinInputLimit(_:name:)	func requireWithinInputLimit(_ value: JSONValue, name: String) throws
+swift.property	MCPFileAccess.allowedDirectories	let allowedDirectories: [String]
+swift.property	MCPFileAccess.isEnabled	var isEnabled: Bool { get }
+swift.property	MCPLimits.maximumInputBytes	var maximumInputBytes: Int
+swift.property	MCPLimits.maximumMessageBytes	var maximumMessageBytes: Int
+swift.property	MCPLimits.maximumOutputBytes	var maximumOutputBytes: Int
+swift.property	MCPRegistrationError.description	var description: String { get }
+swift.property	MCPRegistrationError.reason	let reason: String
+swift.property	MCPRegistrationError.toolName	let toolName: String
+swift.property	MCPServer.configuration	nonisolated let configuration: MCPServerConfiguration
+swift.property	MCPServer.tools	nonisolated let tools: [any MCPTool]
+swift.property	MCPServerConfiguration.files	var files: MCPFileAccess
+swift.property	MCPServerConfiguration.instructions	var instructions: String?
+swift.property	MCPServerConfiguration.limits	var limits: MCPLimits
+swift.property	MCPServerConfiguration.listCacheMilliseconds	var listCacheMilliseconds: Int
+swift.property	MCPServerConfiguration.log	var log: (String) -> Void
+swift.property	MCPServerConfiguration.name	var name: String
+swift.property	MCPServerConfiguration.title	var title: String?
+swift.property	MCPServerConfiguration.version	var version: String
+swift.property	MCPTool.annotations	var annotations: MCPToolAnnotations? { get }
+swift.property	MCPTool.description	var description: String { get }
+swift.property	MCPTool.inputSchema	var inputSchema: JSONValue { get }
+swift.property	MCPTool.name	var name: String { get }
+swift.property	MCPTool.title	var title: String? { get }
+swift.property	MCPToolAnnotations.destructiveHint	var destructiveHint: Bool?
+swift.property	MCPToolAnnotations.idempotentHint	var idempotentHint: Bool?
+swift.property	MCPToolAnnotations.openWorldHint	var openWorldHint: Bool?
+swift.property	MCPToolAnnotations.readOnlyHint	var readOnlyHint: Bool?
+swift.property	MCPToolAnnotations.title	var title: String?
+swift.property	MCPToolContext.files	let files: MCPFileAccess
+swift.property	MCPToolContext.limits	let limits: MCPLimits
+swift.property	MCPToolContext.protocolVersion	let protocolVersion: String
+swift.property	MCPToolError.code	let code: String
+swift.property	MCPToolError.description	var description: String { get }
+swift.property	MCPToolError.diagnostic	let diagnostic: String?
+swift.property	MCPToolError.message	let message: String
+swift.property	MCPToolResult.content	var content: [MCPContent]
+swift.property	MCPToolResult.isError	var isError: Bool
+swift.property	MCPToolResult.structuredContent	var structuredContent: JSONValue?
+swift.protocol	MCPTool	protocol MCPTool : Sendable
+swift.struct	MCPFileAccess	struct MCPFileAccess
+swift.struct	MCPLimits	struct MCPLimits
+swift.struct	MCPRegistrationError	struct MCPRegistrationError
+swift.struct	MCPServerConfiguration	struct MCPServerConfiguration
+swift.struct	MCPToolAnnotations	struct MCPToolAnnotations
+swift.struct	MCPToolContext	struct MCPToolContext
+swift.struct	MCPToolError	struct MCPToolError
+swift.struct	MCPToolResult	struct MCPToolResult
+swift.type.method	MCPCommandLine.run(_:tools:)	static func run(_ arguments: [String], tools: [any MCPTool] = CBORLDTools.all) async -> Int32
+swift.type.method	MCPStdio.run(_:)	static func run(_ server: MCPServer) async
+swift.type.method	MCPStdio.serve(_:read:write:)	static func serve(_ server: MCPServer, read: () -> Data?, write: (Data) -> Bool) async
+swift.type.method	MCPToolAnnotations.readOnly(title:)	static func readOnly(title: String? = nil) -> MCPToolAnnotations
+swift.type.method	MCPToolContext.byteInputProperties(_:)	static func byteInputProperties(_ what: String) -> [String : JSONValue]
+swift.type.method	MCPToolError.invalidArguments(_:)	static func invalidArguments(_ message: String) -> MCPToolError
+swift.type.method	MCPToolError.resourceLimit(_:)	static func resourceLimit(_ message: String) -> MCPToolError
+swift.type.method	MCPToolResult.failure(code:message:diagnostic:)	static func failure(code: String, message: String, diagnostic: String? = nil) -> MCPToolResult
+swift.type.method	MCPToolResult.json(_:)	static func json(_ value: JSONValue) throws -> MCPToolResult
+swift.type.method	MCPToolResult.text(_:)	static func text(_ text: String) -> MCPToolResult
+swift.type.property	CBORLDTools.all	static let all: [any MCPTool]
+swift.type.property	CBORToolkitTools.all	static let all: [any MCPTool]
+swift.type.property	MCPFileAccess.none	static let none: MCPFileAccess
+swift.type.property	MCPLimits.minimumOutputBytes	static let minimumOutputBytes: Int
+swift.type.property	MCPProtocol.latestVersion	static let latestVersion: String
+swift.type.property	MCPProtocol.legacyVersions	static let legacyVersions: [String]
+swift.type.property	MCPProtocol.modernVersions	static let modernVersions: [String]
+swift.type.property	MCPProtocol.supportedVersions	static let supportedVersions: [String]
+swift.type.property	MCPServer.defaultInstructions	static let defaultInstructions: String
+swift.type.property	MCPServer.supportedSchemaKeywords	static let supportedSchemaKeywords: Set<String>
+swift.type.property	MCPServer.version	static let version: String
+swift.type.property	MCPToolError.fileAccessDeniedCode	static let fileAccessDeniedCode: String
+swift.type.property	MCPToolError.fileNotReadableCode	static let fileNotReadableCode: String
+swift.type.property	MCPToolError.internalCode	static let internalCode: String
+swift.type.property	MCPToolError.invalidArgumentsCode	static let invalidArgumentsCode: String
+swift.type.property	MCPToolError.resourceLimitCode	static let resourceLimitCode: String

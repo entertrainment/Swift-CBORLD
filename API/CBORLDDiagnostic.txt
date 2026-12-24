@@ -1,0 +1,36 @@
+swift.enum	CBORDiagnostic	enum CBORDiagnostic
+swift.enum	CBORDiagnostic.Options.Layout	enum Layout
+swift.enum.case	CBORDiagnostic.Options.Layout.pretty(indent:)	case pretty(indent: Int)
+swift.enum.case	CBORDiagnostic.Options.Layout.singleLine	case singleLine
+swift.init	CBORDiagnostic.HexOptions.init(showsOffsets:indent:escapesNonASCII:sequence:)	init(showsOffsets: Bool = false, indent: Int = 3, escapesNonASCII: Bool = false, sequence: Bool = false)
+swift.init	CBORDiagnostic.Options.init(layout:floatWidthIndicators:encodingIndicators:escapesNonASCII:foldsBignums:sequence:)	init(layout: Layout = .singleLine, floatWidthIndicators: Bool = false, encodingIndicators: Bool = false, escapesNonASCII: Bool = false, foldsBignums: Bool = true, sequence: Bool = false)
+swift.init	CBORDiagnostic.ParseError.init(code:message:line:column:utf8Offset:)	init(code: CBORLDErrorCode, message: String, line: Int, column: Int, utf8Offset: Int)
+swift.property	CBORDiagnostic.HexOptions.escapesNonASCII	var escapesNonASCII: Bool
+swift.property	CBORDiagnostic.HexOptions.indent	var indent: Int
+swift.property	CBORDiagnostic.HexOptions.sequence	var sequence: Bool
+swift.property	CBORDiagnostic.HexOptions.showsOffsets	var showsOffsets: Bool
+swift.property	CBORDiagnostic.Options.encodingIndicators	var encodingIndicators: Bool
+swift.property	CBORDiagnostic.Options.escapesNonASCII	var escapesNonASCII: Bool
+swift.property	CBORDiagnostic.Options.floatWidthIndicators	var floatWidthIndicators: Bool
+swift.property	CBORDiagnostic.Options.foldsBignums	var foldsBignums: Bool
+swift.property	CBORDiagnostic.Options.layout	var layout: Layout
+swift.property	CBORDiagnostic.Options.sequence	var sequence: Bool
+swift.property	CBORDiagnostic.ParseError.code	let code: CBORLDErrorCode
+swift.property	CBORDiagnostic.ParseError.column	let column: Int
+swift.property	CBORDiagnostic.ParseError.description	var description: String { get }
+swift.property	CBORDiagnostic.ParseError.errorDescription	var errorDescription: String? { get }
+swift.property	CBORDiagnostic.ParseError.line	let line: Int
+swift.property	CBORDiagnostic.ParseError.message	let message: String
+swift.property	CBORDiagnostic.ParseError.utf8Offset	let utf8Offset: Int
+swift.struct	CBORDiagnostic.HexOptions	struct HexOptions
+swift.struct	CBORDiagnostic.Options	struct Options
+swift.struct	CBORDiagnostic.ParseError	struct ParseError
+swift.type.method	CBORDiagnostic.annotatedHex(_:limits:options:)	static func annotatedHex(_ bytes: Data, limits: CBORLDDecodingLimits = .init(), options: HexOptions = .init()) throws -> String
+swift.type.method	CBORDiagnostic.notation(for:options:)	static func notation(for item: CBORItem, options: Options = .init()) -> String
+swift.type.method	CBORDiagnostic.notation(forEncoded:limits:options:)	static func notation(forEncoded bytes: Data, limits: CBORLDDecodingLimits = .init(), options: Options = .init()) throws -> String
+swift.type.method	CBORDiagnostic.notation(forSequence:options:)	static func notation(forSequence items: [CBORItem], options: Options = .init()) -> String
+swift.type.method	CBORDiagnostic.parse(_:limits:)	static func parse(_ text: String, limits: CBORLDDecodingLimits = .init()) throws -> CBORItem
+swift.type.method	CBORDiagnostic.parseSequence(_:limits:)	static func parseSequence(_ text: String, limits: CBORLDDecodingLimits = .init()) throws -> [CBORItem]
+swift.type.property	CBORDiagnostic.Options.pretty	static let pretty: CBORDiagnostic.Options
+swift.type.property	CBORDiagnostic.Options.rfc8949	static let rfc8949: CBORDiagnostic.Options
+swift.type.property	CBORDiagnostic.Options.singleLine	static let singleLine: CBORDiagnostic.Options
