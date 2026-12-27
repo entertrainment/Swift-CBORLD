@@ -1,0 +1,43 @@
+swift.enum	CDDLValidationError.Kind	enum Kind
+swift.enum.case	CDDLValidationError.Kind.mismatch	case mismatch
+swift.enum.case	CDDLValidationError.Kind.resourceLimit	case resourceLimit
+swift.enum.case	CDDLValidationError.Kind.schema	case schema
+swift.enum.case	CDDLValidationError.Kind.unsupported	case unsupported
+swift.init	CDDLParseError.init(from:)	init(from decoder: any Decoder) throws
+swift.init	CDDLParseError.init(line:column:message:)	init(line: Int, column: Int, message: String)
+swift.init	CDDLSchema.init(_:)	init(_ source: String) throws
+swift.init	CDDLValidationError.Kind.init(rawValue:)	init?(rawValue: String)
+swift.init	CDDLValidationError.init(from:)	init(from decoder: any Decoder) throws
+swift.init	CDDLValidationError.init(kind:path:rule:message:)	init(kind: Kind, path: String, rule: String?, message: String)
+swift.init	CDDLValidationLimits.init(from:)	init(from decoder: any Decoder) throws
+swift.init	CDDLValidationLimits.init(maximumDepth:maximumSteps:maximumErrors:embeddedDecodingLimits:allowsRegularExpressions:)	init(maximumDepth: Int = 1_024, maximumSteps: Int = 10_000_000, maximumErrors: Int = 32, embeddedDecodingLimits: CBORLDDecodingLimits = .init(), allowsRegularExpressions: Bool = true)
+swift.init	CDDLValidationResult.init(from:)	init(from decoder: any Decoder) throws
+swift.init	CDDLValidationResult.init(isValid:errors:)	init(isValid: Bool, errors: [CDDLValidationError])
+swift.method	CDDLSchema.hasRule(named:)	func hasRule(named name: String) -> Bool
+swift.method	CDDLSchema.validate(_:rule:limits:)	func validate(_ item: CBORItem, rule: String? = nil, limits: CDDLValidationLimits = .init()) -> CDDLValidationResult
+swift.property	CDDLParseError.column	let column: Int
+swift.property	CDDLParseError.description	var description: String { get }
+swift.property	CDDLParseError.errorDescription	var errorDescription: String? { get }
+swift.property	CDDLParseError.line	let line: Int
+swift.property	CDDLParseError.message	let message: String
+swift.property	CDDLSchema.rootRuleName	let rootRuleName: String
+swift.property	CDDLSchema.ruleNames	let ruleNames: [String]
+swift.property	CDDLValidationError.description	var description: String { get }
+swift.property	CDDLValidationError.kind	let kind: Kind
+swift.property	CDDLValidationError.message	let message: String
+swift.property	CDDLValidationError.path	let path: String
+swift.property	CDDLValidationError.rule	let rule: String?
+swift.property	CDDLValidationLimits.allowsRegularExpressions	var allowsRegularExpressions: Bool
+swift.property	CDDLValidationLimits.embeddedDecodingLimits	var embeddedDecodingLimits: CBORLDDecodingLimits
+swift.property	CDDLValidationLimits.maximumDepth	var maximumDepth: Int
+swift.property	CDDLValidationLimits.maximumErrors	var maximumErrors: Int
+swift.property	CDDLValidationLimits.maximumSteps	var maximumSteps: Int
+swift.property	CDDLValidationResult.errors	let errors: [CDDLValidationError]
+swift.property	CDDLValidationResult.isConclusive	var isConclusive: Bool { get }
+swift.property	CDDLValidationResult.isValid	let isValid: Bool
+swift.struct	CDDLParseError	struct CDDLParseError
+swift.struct	CDDLSchema	struct CDDLSchema
+swift.struct	CDDLValidationError	struct CDDLValidationError
+swift.struct	CDDLValidationLimits	struct CDDLValidationLimits
+swift.struct	CDDLValidationResult	struct CDDLValidationResult
+swift.type.property	CDDLValidationLimits.maximumSupportedDepth	static let maximumSupportedDepth: Int

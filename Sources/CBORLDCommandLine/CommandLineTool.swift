@@ -2,7 +2,7 @@ import CBORLD
 import Foundation
 
 /// The `cborld` command: encode, decode, inspect, digest, and verify CBOR-LD
-/// documents offline.
+/// documents offline, and print, validate, and check signatures on any CBOR.
 ///
 /// Contexts are read only from files named with `--context URL=FILE`; the
 /// tool never fetches anything from the network.
@@ -47,6 +47,9 @@ public enum CommandLineTool {
       case .inspect: return try context.inspect()
       case .digest: return try context.digest()
       case .verify: return try await context.verify()
+      case .diag: return try context.diag()
+      case .cddl: return try context.cddl()
+      case .cose: return try context.cose()
       }
     } catch let error as UsageError {
       environment.writeStandardError(
@@ -92,6 +95,11 @@ public enum CommandLineTool {
       digest    Compute a transport digest or a structural or context fingerprint
       verify    Check CBOR-LD bytes against expected digests or a manifest
 
+    Commands for any CBOR:
+      diag      Print CBOR as diagnostic notation or an annotated hex dump
+      cddl      Validate CBOR against a CDDL schema
+      cose      Describe a COSE_Sign1 message and verify its signature
+
     Run 'cborld help <command>' for a command's options.
 
     """
@@ -104,6 +112,9 @@ enum Command: String, CaseIterable {
   case inspect
   case digest
   case verify
+  case diag
+  case cddl
+  case cose
 
   private static let contextOptions: Set<String> = ["context", "pin", "registry"]
 
@@ -114,6 +125,10 @@ enum Command: String, CaseIterable {
     case .inspect: ["hex", "untrusted", "untrusted-deterministic", "json"]
     case .digest: ["hex"]
     case .verify: ["hex", "require-pins", "untrusted", "untrusted-deterministic", "json"]
+    case .diag:
+      ["hex", "untrusted", "pretty", "annotate", "offsets", "indicators", "sequence", "reverse"]
+    case .cddl: ["hex", "untrusted", "json", "sequence"]
+    case .cose: ["hex", "json", "cwt", "allow-unprotected-alg"]
     }
   }
 
@@ -127,6 +142,9 @@ enum Command: String, CaseIterable {
     case .inspect: ["output"]
     case .digest: ["output", "kind", "algorithm"]
     case .verify: ["output", "context", "pin", "transport", "structure", "manifest"]
+    case .diag: ["output"]
+    case .cddl: ["output", "schema", "rule"]
+    case .cose: ["output", "key", "payload", "aad"]
     }
   }
 
@@ -237,6 +255,72 @@ enum Command: String, CaseIterable {
         --hex                      Read hexadecimal text instead of bytes
         --json                     Write the report as JSON
         -o, --output FILE          Write to FILE
+
+      """
+    case .diag:
+      """
+      Usage: cborld diag [options] [INPUT]
+
+      Prints any CBOR data item in RFC 8949 diagnostic notation. The input need
+      not be CBOR-LD.
+
+      Options:
+        --pretty                   Indent nested arrays and maps
+        --indicators               Mark non-preferred encoding widths
+        --annotate                 Print a commented hex dump, one item per line
+        --offsets                  With --annotate, prefix each line's byte offset
+        --sequence                 Read a CBOR sequence (RFC 8742) of items
+        --reverse                  Read diagnostic notation and write CBOR
+        --hex                      Read hexadecimal text instead of bytes; with
+                                   --reverse, write hexadecimal text
+        --untrusted                Reject duplicate map keys and indefinite
+                                   lengths
+        -o, --output FILE          Write to FILE
+
+      """
+    case .cddl:
+      """
+      Usage: cborld cddl --schema FILE [options] [INPUT]
+
+      Validates a CBOR data item against a CDDL (RFC 8610) schema and prints
+      each mismatch. Exits with 1 when the item does not match.
+
+      Options:
+        --schema FILE              The CDDL schema
+        --rule NAME                Rule to validate against (default: the first)
+        --sequence                 Validate every item of a CBOR sequence
+        --hex                      Read hexadecimal text instead of bytes
+        --json                     Write the report as JSON
+        --untrusted                Reject duplicate map keys and indefinite
+                                   lengths
+        -o, --output FILE          Write to FILE
+
+      """
+    case .cose:
+      """
+      Usage: cborld cose [options] [INPUT]
+
+      Describes a COSE_Sign1 message (RFC 9052): headers, payload, and
+      signature sizes. With --key it also verifies the signature, and exits
+      with 1 unless it verifies. ES256, ES384, ES512, and EdDSA (Ed25519) are
+      supported, on Apple platforms.
+
+      Options:
+        --key FILE                 A COSE_Key, or a COSE_KeySet to select from
+                                   by key id, as CBOR bytes or hexadecimal text
+        --payload FILE             The payload, when the message is detached
+        --aad FILE                 Externally supplied authenticated data
+        --allow-unprotected-alg    Accept an algorithm named only in the
+                                   unprotected header
+        --cwt                      Read the payload as CWT claims (RFC 8392) and
+                                   check its validity period against the clock
+        --hex                      Read hexadecimal text instead of bytes
+        --json                     Write the report as JSON
+        -o, --output FILE          Write to FILE
+
+      Duplicate map keys and indefinite lengths are always rejected. A verified
+      signature shows the message matches the key you supplied; it does not
+      show whose key that is.
 
       """
     }

@@ -18,8 +18,10 @@ This is an independent implementation. It is not an official Digital Bazaar
 or W3C project and is not endorsed by either organization.
 
 > **Release status:** `0.1.0` is a source-first preview. The package
-> `swift-cborld` provides two library products: `CBORLD`, the processor, and
-> `CBORLDCompute`, the compute-family contracts.
+> `swift-cborld` provides the library products `CBORLD`, the processor, and
+> `CBORLDCompute`, the compute-family contracts, plus four for
+> [any CBOR](#tools-for-any-cbor): `CBORLDDiagnostic`, `CBORLDCDDL`,
+> `CBORLDCOSE`, and `CBORLDMCP`.
 
 ## Conformance target
 
@@ -101,6 +103,11 @@ Then add the library products your target uses:
 .product(name: "CBORLD", package: "swift-cborld"),
 // Only if you implement or verify compute backends:
 .product(name: "CBORLDCompute", package: "swift-cborld"),
+// For any CBOR, each on its own: diagnostic notation, CDDL validation,
+// COSE_Sign1 and CWT.
+.product(name: "CBORLDDiagnostic", package: "swift-cborld"),
+.product(name: "CBORLDCDDL", package: "swift-cborld"),
+.product(name: "CBORLDCOSE", package: "swift-cborld"),
 ```
 
 ## Encode and decode
@@ -497,6 +504,9 @@ cborld verify note.cborld --manifest note.manifest.json \
 | `inspect` | Envelope format, registry entry, size, and transport digest, without loading contexts |
 | `digest` | Transport digest, structural fingerprint, or context fingerprint |
 | `verify` | One line per check against expected digests or a manifest |
+| `diag` | Any CBOR as diagnostic notation or an annotated hex dump, and notation back to bytes |
+| `cddl` | Validate any CBOR against a CDDL schema |
+| `cose` | Describe a COSE_Sign1 message or CWT and verify its signature |
 
 `--hex` reads or writes hexadecimal text instead of bytes, and binary output
 is never written to a terminal. `cborld` exits with 0 on success, 1 for a
@@ -506,6 +516,88 @@ processing error or failed verification, and 2 for a usage error. Run
 The executable's name differs from the `CBORLD` module only in case. Xcode 16
 cannot build the whole package because of that, so build the `CBORLD` or
 `CBORLDCompute` scheme there; `swift build` and Xcode 27 build everything.
+
+## Tools for any CBOR
+
+Four modules work on any CBOR, not only CBOR-LD. They share one value type,
+`CBORItem` in the `CBORLD` module, which keeps what the bytes said: map order,
+float width, the full negative integer range, and tags. They add no
+dependencies.
+
+```swift
+import CBORLD
+import CBORLDCDDL
+import CBORLDCOSE
+import CBORLDDiagnostic
+
+let item = try CBORItem.decode(bytes, limits: .strict)
+
+// RFC 8949 diagnostic notation, and back.
+print(CBORDiagnostic.notation(for: item, options: .init(layout: .pretty(indent: 2))))
+print(try CBORDiagnostic.annotatedHex(bytes))
+let parsed = try CBORDiagnostic.parse(#"{1: "one", 2: [true, h'0102']}"#)
+
+// CDDL (RFC 8610) validation, with a path to each mismatch.
+let schema = try CDDLSchema("person = { name: tstr, ? age: uint }")
+let result = schema.validate(item)
+for error in result.errors { print(error) }   // /age: expected uint, found text "x"
+
+// COSE_Sign1 (RFC 9052) and CWT (RFC 8392).
+let message = try COSESign1(decoding: signedBytes)
+if message.verify(key: try COSEKey(decoding: keyBytes)) == .verified,
+  let payload = message.payload
+{
+  let claims = try CWTClaims(decoding: payload)
+  print(claims.validate().isValid)
+}
+```
+
+| Module | What it does | Limits to know |
+| --- | --- | --- |
+| `CBORLDDiagnostic` | Writes and parses diagnostic notation; prints annotated hex of the exact bytes, including indefinite lengths and non-shortest arguments | Bignums print as decimal unless asked otherwise |
+| `CBORLDCDDL` | Parses all of RFC 8610 Appendix B, the standard prelude, the RFC 8610 controls, and `.plus`, `.cat`, `.det`, and `.feature` from RFC 9165 | `.regexp` runs on ICU, not XSD, syntax and has no time limit; `.abnf` and `.abnfb` are not implemented and report "unsupported" rather than a verdict |
+| `CBORLDCOSE` | Decodes, signs, and verifies COSE_Sign1 with ES256, ES384, ES512, and EdDSA (Ed25519); reads COSE_Key and COSE_KeySet; decodes and checks CWT claims | Signing and verifying need CryptoKit; without it messages decode but verification reports "not checked". No COSE_Sign, COSE_Mac, COSE_Encrypt, or countersignatures |
+| `CBORLDMCP` | A Model Context Protocol server with nine tools: the CBOR-LD commands, plus `cbor_decode`, `cbor_diagnose`, `cddl_validate`, and `cose_sign1` | Tools only: no resources or prompts. stdio transport |
+
+A CDDL result is valid only when the item was matched in full. When
+validation stops first, because a work limit was reached or the schema uses
+something unsupported, `isConclusive` is false and the errors say why.
+
+The same functions are in the `cborld` command:
+
+```sh
+cborld diag message.cbor --pretty
+cborld diag message.cbor --annotate
+echo '{1: "one"}' | cborld diag --reverse -o one.cbor
+cborld cddl message.cbor --schema message.cddl
+cborld cose token.cwt --cwt --key issuer.cosekey
+```
+
+`cborld cose` exits with 1 unless every check asked for passes, so a token
+that verifies but has expired fails.
+
+These four modules have been built and tested on macOS only so far.
+
+### MCP server
+
+`cborld-mcp` lets an assistant that speaks the Model Context Protocol decode,
+describe, and check CBOR for itself. It reads no files unless started with
+`--allow-dir DIR`, never uses the network, and bounds input and output sizes.
+
+```sh
+swift build -c release --product cborld-mcp
+```
+
+```json
+{
+  "mcpServers": {
+    "cborld": { "command": "/path/to/.build/release/cborld-mcp" }
+  }
+}
+```
+
+It answers protocol revision 2026-07-28 and the handshake revisions back to
+2024-11-05.
 
 ## Development
 

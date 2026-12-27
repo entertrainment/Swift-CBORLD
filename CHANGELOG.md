@@ -69,6 +69,24 @@ Initial source-first preview. The date is set when the signed tag is created.
 - An opt-in, digest-only SemanticCompute Live byte-parity check and workflow
   with no core dependency and no authentication or accelerator-execution
   claim.
+- `CBORItem`, a public value type for any CBOR data item that keeps map
+  order, float width, and tags, with bounded decoding of items, prefixes, and
+  sequences, and preserving or deterministic encoding.
+- The `CBORLDDiagnostic` module and product: RFC 8949 diagnostic notation in
+  both directions and annotated hex of the exact encoding.
+- The `CBORLDCDDL` module and product: a native CDDL (RFC 8610) parser and
+  validator with the standard prelude, the RFC 8610 control operators, and
+  `.plus`, `.cat`, `.det`, and `.feature` from RFC 9165. Validation is bounded
+  in depth and work, and reports a limit or an unsupported construct as no
+  verdict rather than as valid.
+- The `CBORLDCOSE` module and product: COSE_Sign1 (RFC 9052) decoding,
+  signing, and verification with ES256, ES384, ES512, and EdDSA through
+  CryptoKit, COSE_Key and COSE_KeySet, and CWT (RFC 8392) claims.
+- The `CBORLDMCP` module and product and the `cborld-mcp` executable: a Model
+  Context Protocol server over stdio that offers the CBOR-LD commands and the
+  tools for any CBOR. It reads files only from directories it is started
+  with and never uses the network.
+- `cborld diag`, `cborld cddl`, and `cborld cose`.
 
 ### Changed since the preview candidate
 
@@ -115,6 +133,11 @@ the 2026-09-13 candidate, commit `af20539`:
   claimed.
 - The SemanticCompute adapter and commercial binary are not part of this
   release; any future integration is a separate optional companion package.
-- The core package contains no signature or authentication wire format and
-  never fetches contexts from the network.
+- The `CBORLD` module contains no signature or authentication wire format and
+  never fetches contexts from the network. `CBORLDCOSE` is a separate module;
+  it handles COSE_Sign1 only, and needs CryptoKit to sign or verify.
+- `CBORLDCDDL` does not implement `.abnf`, `.abnfb`, or the CDDL updates in
+  RFC 9682 and RFC 9741, and evaluates `.regexp` with ICU rather than XSD
+  syntax.
+- The four modules for any CBOR have been built and tested on macOS only.
 - A complete JSON-LD/RDF canonicalization engine is out of scope.

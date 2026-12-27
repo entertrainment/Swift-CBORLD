@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Lists every public declaration of the CBORLD and CBORLDCompute modules and
-# compares the listing with the checked-in baseline under API/.
+# Lists every public declaration of the library modules and compares the
+# listing with the checked-in baseline under API/.
 #
 # Each line holds a symbol's kind, path, and complete declaration, including
 # parameter and return types, so any signature change appears in the diff.
@@ -18,7 +18,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-modules=(CBORLD CBORLDCompute)
+modules=(CBORLD CBORLDCompute CBORLDCDDL CBORLDCOSE CBORLDDiagnostic CBORLDMCP)
 # A separate scratch path keeps these flags from invalidating ordinary builds.
 # Graphs persist between runs because an up-to-date build does not rewrite
 # them.
